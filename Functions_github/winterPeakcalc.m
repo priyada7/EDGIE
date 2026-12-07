@@ -77,6 +77,7 @@ end
     p1baseAux = zeros(1,homeWithAux);
     for k=1:K
         qck = (((Tset(k+1,:) - a1.*Tbase2(k,:))./(1-a1) - thetaFull(k))./Rhp - qe(k,:)); % power to exactly track setpoint, kW
+        qck(qck<0)=0;
    p(k,:) = min(qck ./ eta1(k, :), cap2(k, :) ./ eta1(k, :)); % Heat pump power (limited by capacity)
    q(k,:) =  p(k,:).* eta1(k, :);
    Tbase2(k+1,:) = a1.*Tbase2(k,:) + (1-a1).*(thetaFull(k) + Rhp.*(q(k,:)+ qe(k,:)));
