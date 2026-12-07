@@ -364,7 +364,7 @@ pWorkBaseSummer = pWorkBase(weatherTime>=tStartSummer & weatherTime<tEndSummer);
 
 %% Heat pump sizing
       
-           designTempCool = coolingtemp(i,1);
+          designTempCool = coolingtemp(stateIdx);
            check = 0; %identifier for soalr adjustments
            [Hp_sizeCooling_detached]=Hp_coolingLoad(thetaFull,solarFull,fullPsummer,n1,mean(RvalueDetached),designTempCool,mean(floorAreaDetached),check);
            check =1; %identifier for soalr adjustments
@@ -373,7 +373,7 @@ pWorkBaseSummer = pWorkBase(weatherTime>=tStartSummer & weatherTime<tEndSummer);
  
      
       
-           designTempHeat = heatingtemp(i,1);
+          designTempHeat = heatingtemp(stateIdx);
             check = 0; %identifier for soalr adjustments
            [Hp_sizeHeating_detached]=Hp_heatingLoad(thetaFull,solarFull,fullPwinter,n1,mean(RvalueDetached),designTempHeat,mean(floorAreaDetached),zone,check);
             check = 1;%identifier for soalr adjustments
