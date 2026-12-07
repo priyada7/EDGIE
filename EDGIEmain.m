@@ -363,23 +363,23 @@ pWorkBaseSummer = pWorkBase(weatherTime>=tStartSummer & weatherTime<tEndSummer);
 
 
 %% Heat pump sizing
-       for i=1:length(coolingtemp)
+      
            designTempCool = coolingtemp(i,1);
            check = 0; %identifier for soalr adjustments
            [Hp_sizeCooling_detached]=Hp_coolingLoad(thetaFull,solarFull,fullPsummer,n1,mean(RvalueDetached),designTempCool,mean(floorAreaDetached),check);
            check =1; %identifier for soalr adjustments
            [Hp_sizeCooling_attached]=Hp_coolingLoad(thetaFull,solarFull,fullPsummer,n1,mean(RvalueAttached),designTempCool,mean(floorAreaAttached),check);
-       end
+      
  
      
-       for i=1:length(heatingtemp)
+      
            designTempHeat = heatingtemp(i,1);
             check = 0; %identifier for soalr adjustments
            [Hp_sizeHeating_detached]=Hp_heatingLoad(thetaFull,solarFull,fullPwinter,n1,mean(RvalueDetached),designTempHeat,mean(floorAreaDetached),zone,check);
             check = 1;%identifier for soalr adjustments
             [Hp_sizeHeating_attached]=Hp_heatingLoad(thetaFull,solarFull,fullPwinter,n1,mean(RvalueAttached),designTempHeat,mean(floorAreaAttached),zone,check);
           
-       end
+      
 
        if sizing == 1
            hpSizeAttached = max(Hp_sizeCooling_attached);
