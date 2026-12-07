@@ -14,55 +14,56 @@ rng(1);
 
 states = {
  'MN','Minnesota'
-%  'DC','District_of_Columbia'
-%  'AZ','Arizona'
-%  'AL','Alabama'
-%  'WI','Wisconsin'
-%  'NC','North_Carolina'
-%  'TX','Texas'
-%  'DE','Delaware'
-%  'CA','California'
-%  'GA','Georgia'
-%  'ID','Idaho'
-%  'IL','Illinois'
-%  'IN','Indiana'
-%  'KY','Kentucky'
-%  'LA','Louisiana'
-%  'ME','Maine'
-%  'MD','Maryland'
-%  'MA','Massachusetts'
-%  'MI','Michigan'
-%  'MS','Mississippi'
-%  'MO','Missouri'
-%  'NE','Nebraska'
-%  'NH','New_Hampshire'
-%  'NJ','New_Jersey'
-%  'NM','New_Mexico'
-%  'NY','New_York'
-%  'ND','North_Dakota'
-%  'OH','Ohio'
-%  'OK','Oklahoma'
-%  'OR','Oregon'
-%  'PA','Pennsylvania'
-%  'RI','Rhode_Island'
-%  'SC','South_Carolina'
-%  'SD','South_Dakota'
-%  'TN','Tennessee'
-%  'UT','Utah'
-%  'VT','Vermont'
-%  'VA','Virginia'
-%  'WA','Washington'
-%  'WV','West_Virginia'
-%  'WY','Wyoming'
-%  'FL','Florida'
-%  'CT','Connecticut'
-%  'NV','Nevada'
-%  'AR','Arkansas'
-%  'KS','Kansas'
-%  'MT','Montana'
-%  'CO','Colorado'
-%  'IA','Iowa'
+ 'DC','District_of_Columbia'
+ 'AZ','Arizona'
+ 'AL','Alabama'
+ 'WI','Wisconsin'
+ 'NC','North_Carolina'
+ 'TX','Texas'
+ 'DE','Delaware'
+ 'CA','California'
+ 'GA','Georgia'
+ 'ID','Idaho'
+ 'IL','Illinois'
+ 'IN','Indiana'
+ 'KY','Kentucky'
+ 'LA','Louisiana'
+ 'ME','Maine'
+ 'MD','Maryland'
+ 'MA','Massachusetts'
+ 'MI','Michigan'
+ 'MS','Mississippi'
+ 'MO','Missouri'
+ 'NE','Nebraska'
+ 'NH','New_Hampshire'
+ 'NJ','New_Jersey'
+ 'NM','New_Mexico'
+ 'NY','New_York'
+ 'ND','North_Dakota'
+ 'OH','Ohio'
+ 'OK','Oklahoma'
+ 'OR','Oregon'
+ 'PA','Pennsylvania'
+ 'RI','Rhode_Island'
+ 'SC','South_Carolina'
+ 'SD','South_Dakota'
+ 'TN','Tennessee'
+ 'UT','Utah'
+ 'VT','Vermont'
+ 'VA','Virginia'
+ 'WA','Washington'
+ 'WV','West_Virginia'
+ 'WY','Wyoming'
+ 'FL','Florida'
+ 'CT','Connecticut'
+ 'NV','Nevada'
+ 'AR','Arkansas'
+ 'KS','Kansas'
+ 'MT','Montana'
+ 'CO','Colorado'
+ 'IA','Iowa'
  };
+
 
 
 stateFolders = cell(size(states,1),2);
@@ -172,7 +173,7 @@ idx2017 = individualPower.powerTime < datetime(2018,1,1);
 individualPower{idx2017,:} = Datafilling;
 individualPower = fillmissing(individualPower,'linear');
 
-for stateIdx =  27 %1:length(arizonacities)
+for stateIdx =  1:length(arizonacities)
     cityName = arizonacities{stateIdx};
     stateName = USAstateName{stateIdx};
     countyName = USAcountyNAme{stateIdx};
@@ -371,24 +372,24 @@ pWorkBaseSummer = pWorkBase(weatherTime>=tStartSummer & weatherTime<tEndSummer);
 %[pWorkBase] = importBaseElectricityfromWorkPlace(n1,K,t);
 
 %% Heat pump sizing
-       for i=1:length(coolingtemp)
+      
            designTempCool = coolingtemp(i,1);
            check = 0; %identifier for soalr adjustments
            [Hp_sizeCooling_detached]=Hp_coolingLoad(thetaFull,solarFull,fullPsummer,n1,mean(RvalueDetached),designTempCool,mean(floorAreaDetached),check);
            check =1; %identifier for soalr adjustments
            [Hp_sizeCooling_attached]=Hp_coolingLoad(thetaFull,solarFull,fullPsummer,n1,mean(RvalueAttached),designTempCool,mean(floorAreaAttached),check);
           
-       end
+      
  
      
-       for i=1:length(heatingtemp)
+      
            designTempHeat = heatingtemp(i,1);
             check = 0; %identifier for soalr adjustments
            [Hp_sizeHeating_detached]=Hp_heatingLoad(thetaFull,solarFull,fullPwinter,n1,mean(RvalueDetached),designTempHeat,mean(floorAreaDetached),zone,check);
             check = 1;%identifier for soalr adjustments
             [Hp_sizeHeating_attached]=Hp_heatingLoad(thetaFull,solarFull,fullPwinter,n1,mean(RvalueAttached),designTempHeat,mean(floorAreaAttached),zone,check);
           
-       end
+       
 
        if sizing == 1
            hpSizeAttached = max(Hp_sizeCooling_attached);
