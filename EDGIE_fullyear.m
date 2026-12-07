@@ -861,6 +861,16 @@ end
 
 toc
 
+soc1 = eBaseWinter(warmupSteps+1:end-warmupSteps,:) ./ eMax;
+soc2 = eWinter     ./ eMax;
+dt = 3600;                 % time step in seconds
+nT = size(soc2,1);          % number of rows (time steps)
+time = (0:nT-1)' * dt;     % time vector [s], starts at 0
+unopt_out = [time, soc1];
+opt_out   = [time, soc2];
+
+writematrix(opt_out, 'optimized.csv');
+writematrix(unopt_out, 'base.csv');
 
 
 
