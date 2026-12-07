@@ -8,16 +8,16 @@ sizing = 3;       % set 1 for cooling 2 for heating 3 for max of heating or cool
 waterfile    = 'DHWEventGeneratorOutput.csv';                     % load water scheduler file
 rng(1)
 stateFolders = { 
-'WI', '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/weather_data/Wisconsin/';
-%'CT', '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/weather_data/Connecticut/';
-% 'NJ', '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/weather_data/New_Jersey/';
-  % 'MN', '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/weather_data/Minnesota/';
-%'FL', '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/weather_data/Florida/';
-% 'TX', '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/weather_data/Texas/';
- %'LA', '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/weather_data/Louisiana/';
+'WI', 'XX/weather_data/Wisconsin/';
+%'CT', 'XX/weather_data/Connecticut/';
+% 'NJ', 'XX/weather_data/New_Jersey/';
+  % 'MN', 'XX/weather_data/Minnesota/';
+%'FL', 'XX/weather_data/Florida/';
+% 'TX', 'XX/weather_data/Texas/';
+ %'LA', 'XX/weather_data/Louisiana/';
 };
-commercial_data_dir_future = '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/future_merged_results/';
-commercial_data_dir_baseline = '/Users/priyadarshan/Library/CloudStorage/Box-Box/Herricks/CommStock/baseline_merged_results/';
+commercial_data_dir_future = 'XX/CommStock/future_merged_results/';
+commercial_data_dir_baseline = 'XX/CommStock/baseline_merged_results/';
 
 if strcmp(stateFolders{1,1}, 'WI')
     todaysPeakDatabase = 'XX/Wisconsin.xlsx';
